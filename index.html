@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Fruit Stock · Login</title>
+  <!-- Font Awesome for icons (optional, but nice) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #e9f7ef 0%, #d1e9d9 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* MAIN CARD */
+    .app-container {
+      max-width: 1200px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 50px -10px rgba(0, 30, 20, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+      padding: 2rem 2rem 2.5rem;
+    }
+
+    /* LOGIN VIEW */
+    .login-view {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .login-card {
+      max-width: 400px;
+      width: 100%;
+      background: white;
+      border-radius: 2rem;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 15px 30px -8px rgba(0, 40, 20, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .login-card h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #1e3a2f;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .login-card h2 i {
+      color: #2e7d5e;
+      font-size: 2rem;
+    }
+
+    .login-sub {
+      color: #4a6358;
+      margin-bottom: 2rem;
+      font-weight: 400;
+      font-size: 0.95rem;
+      border-left: 4px solid #a8d5ba;
+      padding-left: 1rem;
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group label {
+      display: block;
+      font-weight: 500;
+      color: #1e3a2f;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      font-size: 1rem;
+      border: 1.5px solid #cfe5d8;
+      border-radius: 1.2rem;
+      background: #f9fffc;
+      transition: 0.2s;
+      outline: none;
+      color: #1b3b2e;
+    }
+
+    .input-group input:focus {
+      border-color: #2e7d5e;
+      box-shadow: 0 0 0 4px rgba(46, 125, 94, 0.15);
+      background: white;
+    }
+
+    .btn-login {
+      width: 100%;
+      background: #1e3a2f;
+      color: white;
+      border: none;
+      padding: 1rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 12px 18px -8px rgba(30, 58, 47, 0.4);
+      margin-top: 0.5rem;
+    }
+
+    .btn-login:hover {
+      background: #0f2b21;
+      transform: scale(1.01);
+      box-shadow: 0 18px 25px -10px #0f2b21;
+    }
+
+    .error-message {
+      color: #c0392b;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+      text-align: center;
+      min-height: 1.4rem;
+      font-weight: 500;
+    }
+
+    .demo-note {
+      margin-top: 1.8rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #5d7b6b;
+      background: #ecf9f1;
+      padding: 0.7rem;
+      border-radius: 2rem;
+    }
+
+    /* DASHBOARD / STOCK VIEW (hidden initially) */
+    .dashboard-view {
+      display: none;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .dashboard-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      padding: 1.2rem 2rem;
+      border-radius: 3rem;
+      box-shadow: 0 10px 20px -10px rgba(0, 40, 20, 0.15);
+    }
+
+    .dashboard-header h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #1e3a2f;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .dashboard-header h1 i {
+      color: #2e7d5e;
+    }
+
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #ecf9f1;
+      padding: 0.5rem 1.5rem 0.5rem 1rem;
+      border-radius: 3rem;
+      font-weight: 500;
+      color: #1e3a2f;
+    }
+
+    .user-badge i {
+      font-size: 1.4rem;
+      color: #2e7d5e;
+    }
+
+    .btn-logout {
+      background: transparent;
+      border: 1.5px solid #cfe5d8;
+      padding: 0.5rem 1.2rem;
+      border-radius: 2rem;
+      color: #1e3a2f;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-logout:hover {
+      background: #ffe6e6;
+      border-color: #e0b4b4;
+      color: #b33a3a;
+    }
+
+    /* fruit stock table + add form */
+    .stock-panel {
+      background: white;
+      border-radius: 2.5rem;
+      padding: 2rem;
+      box-shadow: 0 10px 30px -12px rgba(0, 40, 20, 0.2);
+    }
+
+    .add-fruit-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      background: #f6fef9;
+      padding: 1.5rem;
+      border-radius: 2rem;
+    }
+
+    .add-fruit-form .field {
+      flex: 1 1 160px;
+    }
+
+    .add-fruit-form label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #3b5e4e;
+      margin-bottom: 0.4rem;
+    }
+
+    .add-fruit-form input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid #cfe5d8;
+      border-radius: 1.5rem;
+      font-size: 0.95rem;
+      background: white;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .add-fruit-form input:focus {
+      border-color: #2e7d5e;
+      box-shadow: 0 0 0 3px rgba(46, 125, 94, 0.1);
+    }
+
+    .btn-add {
+      background: #2e7d5e;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 6px 12px -6px #1e5e46;
+      white-space: nowrap;
+    }
+
+    .btn-add:hover {
+      background: #1e5e46;
+      transform: translateY(-2px);
+    }
+
+    /* table */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 1.5rem;
+      background: #f9fffc;
+      padding: 0.2rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      min-width: 550px;
+    }
+
+    th {
+      text-align: left;
+      padding: 1rem 1rem;
+      background: #e2f0e8;
+      color: #1e3a2f;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    th:first-child {
+      border-top-left-radius: 1.2rem;
+    }
+    th:last-child {
+      border-top-right-radius: 1.2rem;
+    }
+
+    td {
+      padding: 1rem 1rem;
+      border-bottom: 1px solid #d7e9e0;
+      color: #1b3b2e;
+      font-weight: 500;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .fruit-name {
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .fruit-name i {
+      color: #2e7d5e;
+      width: 1.2rem;
+    }
+
+    .qty-badge {
+      background: #deefe6;
+      padding: 0.3rem 0.9rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      color: #1e3a2f;
+      display: inline-block;
+    }
+
+    .btn-delete {
+      background: transparent;
+      border: 1px solid #e0c9c9;
+      color: #b34a4a;
+      padding: 0.4rem 0.9rem;
+      border-radius: 2rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .btn-delete:hover {
+      background: #ffecec;
+      border-color: #c97a7a;
+    }
+
+    .empty-row {
+      text-align: center;
+      padding: 2.5rem !important;
+      color: #6b8b7c;
+      font-style: italic;
+    }
+
+    .update-note {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: #5d7b6b;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #ecf9f1;
+      padding: 0.7rem 1.5rem;
+      border-radius: 2rem;
+      width: fit-content;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="login-view">
+    <div class="login-card">
+      <h2>
+        <i class="fas fa-apple-alt"></i> FruitStock
+      </h2>
+      <div class="login-sub">sign in to update daily stock</div>
+
+      <div class="input-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="e.g. admin" autocomplete="off" value="admin">
+      </div>
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••" value="fruit123">
+      </div>
+
+      <button class="btn-login" id="loginBtn">
+        <i class="fas fa-sign-in-alt"></i> Log in
+      </button>
+
+      <div id="loginError" class="error-message"></div>
+
+      <div class="demo-note">
+        <i class="fas fa-info-circle"></i> Demo credentials: <strong>admin</strong> / <strong>fruit123</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD / STOCK VIEW (hidden) -->
+  <div id="dashboardView" class="dashboard-view">
+    <div class="dashboard-header">
+      <h1>
+        <i class="fas fa-boxes"></i> Daily fruit stock
+      </h1>
+      <div class="user-badge">
+        <i class="fas fa-user-circle"></i>
+        <span id="displayUsername">admin</span>
+        <button class="btn-logout" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </div>
+
+    <div class="stock-panel">
+      <!-- add new fruit form -->
+      <div class="add-fruit-form">
+        <div class="field">
+          <label><i class="fas fa-tag"></i> Fruit name</label>
+          <input type="text" id="fruitNameInput" placeholder="e.g. Apple, Banana" autocomplete="off">
+        </div>
+        <div class="field">
+          <label><i class="fas fa-weight-hanging"></i> Quantity (kg)</label>
+          <input type="number" id="fruitQtyInput" placeholder="0" min="0" step="0.1" value="1">
+        </div>
+        <button class="btn-add" id="addFruitBtn">
+          <i class="fas fa-plus-circle"></i> Add / Update
+        </button>
+      </div>
+
+      <!-- stock table -->
+      <div class="table-wrapper">
+        <table id="stockTable">
+          <thead>
+            <tr>
+              <th>Fruit</th>
+              <th>Quantity (kg)</th>
+              <th>Last updated</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- dynamically filled by JS -->
+          </tbody>
+        </table>
+      </div>
+      <div class="update-note">
+        <i class="fas fa-sync-alt"></i> Stock updated daily — changes are saved locally.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- STORAGE KEY ----------
+    const STORAGE_KEY = 'fruitStockData';
+    const AUTH_KEY = 'fruitStockLoggedIn';
+
+    // ---------- DEMO CREDENTIALS ----------
+    const VALID_USERNAME = 'admin';
+    const VALID_PASSWORD = 'fruit123';
+
+    // ---------- DOM ELEMENTS ----------
+    const loginView = document.getElementById('loginView');
+    const dashboardView = document.getElementById('dashboardView');
+    const loginBtn = document.getElementById('loginBtn');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const loginError = document.getElementById('loginError');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const displayUsername = document.getElementById('displayUsername');
+
+    // Stock elements
+    const fruitNameInput = document.getElementById('fruitNameInput');
+    const fruitQtyInput = document.getElementById('fruitQtyInput');
+    const addFruitBtn = document.getElementById('addFruitBtn');
+    const tableBody = document.getElementById('tableBody');
+
+    // ---------- INITIAL STOCK DATA (if none in localStorage) ----------
+    function getDefaultStock() {
+      return [
+        { name: 'Apple', qty: 42.5, lastUpdated: new Date().toISOString() },
+        { name: 'Banana', qty: 28.0, lastUpdated: new Date().toISOString() },
+        { name: 'Orange', qty: 15.2, lastUpdated: new Date().toISOString() },
+        { name: 'Mango', qty: 9.8, lastUpdated: new Date().toISOString() },
+        { name: 'Grapes', qty: 6.4, lastUpdated: new Date().toISOString() }
+      ];
+    }
+
+    // ---------- LOAD / SAVE STOCK ----------
+    function loadStock() {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) {
+        try {
+          return JSON.parse(stored);
+        } catch (e) {
+          console.warn('Invalid stock data, using defaults');
+          return getDefaultStock();
+        }
+      } else {
+        const defaultStock = getDefaultStock();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultStock));
+        return defaultStock;
+      }
+    }
+
+    function saveStock(stockArray) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stockArray));
+    }
+
+    // ---------- RENDER TABLE ----------
+    function renderStockTable() {
+      const stock = loadStock();
+      tableBody.innerHTML = '';
+
+      if (stock.length === 0) {
+        const emptyRow = document.createElement('tr');
+        const emptyCell = document.createElement('td');
+        emptyCell.colSpan = 4;
+        emptyCell.className = 'empty-row';
+        emptyCell.innerHTML = '<i class="fas fa-leaf"></i> No fruits in stock. Add one above!';
+        emptyRow.appendChild(emptyCell);
+        tableBody.appendChild(emptyRow);
+        return;
+      }
+
+      stock.forEach((item, index) => {
+        const row = document.createElement('tr');
+
+        // Fruit name cell with icon
+        const nameCell = document.createElement('td');
+        nameCell.className = 'fruit-name';
+        const fruitIcon = getFruitIcon(item.name);
+        nameCell.innerHTML = `<i class="${fruitIcon}"></i> ${escapeHtml(item.name)}`;
+
+        // Quantity cell
+        const qtyCell = document.createElement('td');
+        qtyCell.innerHTML = `<span class="qty-badge">${item.qty.toFixed(1)} kg</span>`;
+
+        // Last updated cell
+        const updatedCell = document.createElement('td');
+        updatedCell.textContent = formatDate(item.lastUpdated);
+
+        // Action cell (delete button)
+        const actionCell = document.createElement('td');
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'btn-delete';
+        deleteBtn.innerHTML = '<i class="fas fa-trash-alt"></i> Remove';
+        deleteBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          deleteFruit(item.name);
+        });
+
+        actionCell.appendChild(deleteBtn);
+
+        row.appendChild(nameCell);
+        row.appendChild(qtyCell);
+        row.appendChild(updatedCell);
+        row.appendChild(actionCell);
+        tableBody.appendChild(row);
+      });
+    }
+
+    // Helper: choose icon based on fruit name
+    function getFruitIcon(fruitName) {
+      const name = fruitName.toLowerCase();
+      if (name.includes('apple')) return 'fas fa-apple-alt';
+      if (name.includes('banana')) return 'fas fa-banana'; // actually not in FA6 free? we'll use lemon? but fallback
+      if (name.includes('orange') || name.includes('lemon')) return 'fas fa-lemon';
+      if (name.includes('grape')) return 'fas fa-wine-bottle'; // fallback
+      if (name.includes('mango')) return 'fas fa-mango'; // no FA, but we'll use apple as fallback
+      // fallback generic
+      return 'fas fa-apple-alt';
+    }
+
+    // Simple date formatting
+    function formatDate(isoString) {
+      const date = new Date(isoString);
+      const day = String(date.getDate()).padStart(2, '0');
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const year = date.getFullYear();
+      const hours = String(date.getHours()).padStart(2, '0');
+      const mins = String(date.getMinutes()).padStart(2, '0');
+      return `${day}/${month}/${year} ${hours}:${mins}`;
+    }
+
+    // Escape HTML (for fruit names)
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // ---------- ADD / UPDATE FRUIT ----------
+    function addOrUpdateFruit() {
+      const nameRaw = fruitNameInput.value.trim();
+      const qtyRaw = fruitQtyInput.value.trim();
+
+      if (!nameRaw) {
+        alert('Please enter a fruit name.');
+        fruitNameInput.focus();
+        return;
+      }
+
+      const qty = parseFloat(qtyRaw);
+      if (isNaN(qty) || qty < 0) {
+        alert('Please enter a valid non-negative quantity.');
+        fruitQtyInput.focus();
+        return;
+      }
+
+      const normalizedName = nameRaw.charAt(0).toUpperCase() + nameRaw.slice(1).toLowerCase();
+
+      const stock = loadStock();
+      const existingIndex = stock.findIndex(item => item.name.toLowerCase() === nameRaw.toLowerCase());
+
+      const now = new Date().toISOString();
+
+      if (existingIndex !== -1) {
+        // Update quantity (set to new quantity, not add — because it's a daily update)
+        stock[existingIndex].qty = qty;
+        stock[existingIndex].lastUpdated = now;
+      } else {
+        // Add new fruit
+        stock.push({
+          name: normalizedName,
+          qty: qty,
+          lastUpdated: now
+        });
+      }
+
+      saveStock(stock);
+      renderStockTable();
+
+      // Clear form (but keep quantity default 1)
+      fruitNameInput.value = '';
+      fruitQtyInput.value = '1';
+      fruitNameInput.focus();
+    }
+
+    // ---------- DELETE FRUIT ----------
+    function deleteFruit(fruitName) {
+      if (!confirm(`Remove "${fruitName}" from stock?`)) return;
+
+      const stock = loadStock();
+      const updatedStock = stock.filter(item => item.name !== fruitName);
+      saveStock(updatedStock);
+      renderStockTable();
+    }
+
+    // ---------- AUTHENTICATION ----------
+    function login() {
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      if (username === VALID_USERNAME && password === VALID_PASSWORD) {
+        // Successful login
+        localStorage.setItem(AUTH_KEY, 'true');
+        displayUsername.textContent = username;
+        loginError.textContent = '';
+        switchToDashboard();
+      } else {
+        loginError.textContent = 'Invalid username or password. Try admin / fruit123';
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem(AUTH_KEY);
+      switchToLogin();
+    }
+
+    function switchToDashboard() {
+      loginView.style.display = 'none';
+      dashboardView.style.display = 'flex';
+      renderStockTable(); // refresh table
+    }
+
+    function switchToLogin() {
+      dashboardView.style.display = 'none';
+      loginView.style.display = 'flex';
+      // Clear login fields (optional)
+      usernameInput.value = 'admin';
+      passwordInput.value = 'fruit123';
+      loginError.textContent = '';
+    }
+
+    // ---------- CHECK SESSION ON LOAD ----------
+    function checkSession() {
+      const loggedIn = localStorage.getItem(AUTH_KEY) === 'true';
+      if (loggedIn) {
+        const savedUser = VALID_USERNAME; // we only have one user
+        displayUsername.textContent = savedUser;
+        switchToDashboard();
+      } else {
+        switchToLogin();
+      }
+    }
+
+    // ---------- EVENT LISTENERS ----------
+    loginBtn.addEventListener('click', login);
+
+    // Allow Enter key in password field to trigger login
+    passwordInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') login();
+    });
+    usernameInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') passwordInput.focus();
+    });
+
+    logoutBtn.addEventListener('click', logout);
+
+    addFruitBtn.addEventListener('click', addOrUpdateFruit);
+
+    // Allow Enter key in fruit name field to trigger add
+    fruitNameInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addOrUpdateFruit();
+      }
+    });
+    fruitQtyInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addOrUpdateFruit();
+      }
+    });
+
+    // ---------- INITIALIZE ----------
+    // Ensure stock data exists
+    if (!localStorage.getItem(STORAGE_KEY)) {
+      saveStock(getDefaultStock());
+    }
+
+    // Start with session check
+    checkSession();
+
+    // Expose some functions for debugging (optional)
+    window.debugFruit = {
+      loadStock,
+      saveStock,
+      addOrUpdateFruit
+    };
+  })();
+</script>
+</body>
+</html>
